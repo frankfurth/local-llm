@@ -1,0 +1,25 @@
+# local-llm
+
+Measurements of local LLM stacks on our own hardware: tool calling under adversarial conditions, prompt injection
+through files, context pressure, instruction following, decode speed and mixed load (short requests next to a long
+prompt). Every run comes with the recipe to rebuild it and the scripts to measure it again.
+
+## Runs
+
+| Hardware | Date | Models | Key result | Folder |
+|---|---|---|---|---|
+| 2× NVIDIA DGX Spark (GB10), tensor parallel 2 | Dec 2026 | GLM-5.3-Flash NVFP4; DeepSeek-V4.1-Flash-1017 in three EXL3 quantizations | GLM resists a file-borne prompt injection in every trial and leads tool calling; DeepSeek decodes 44–75 % faster but fails the injection test every time | [`dgx-spark-2x-tp2/`](dgx-spark-2x-tp2/README.md) |
+
+More hardware follows.
+
+## Layout
+
+- [`methodology.md`](methodology.md): axes, thinking switches, what stays internal.
+- [`bench/`](bench/): probe scripts (`speed.py`, `parallel4.py`, `mixed_load.py`) and how we call and patch
+  tool-eval-bench ([`bench/teb.md`](bench/teb.md)).
+- `<hardware>/`: hardware description, recipes per candidate, results with the numbers as JSON.
+
+## License
+
+Code under the [MIT License](LICENSE), text and results under [CC BY 4.0](LICENSE-docs). Third-party material keeps
+its own license: [`NOTICE`](NOTICE). Credits for the stacks and models are in each run's README.
