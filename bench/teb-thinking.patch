@@ -1,0 +1,31 @@
+diff --git a/src/tool_eval_bench/cli/bench.py b/src/tool_eval_bench/cli/bench.py
+index 2aa2687..6d9b3a3 100644
+--- a/src/tool_eval_bench/cli/bench.py
++++ b/src/tool_eval_bench/cli/bench.py
+@@ -2829,7 +2829,12 @@ def main() -> None:
+     # Build extra_params from sampling / thinking flags
+     extra_params: dict[str, Any] = {}
+     if args.no_think:
+-        extra_params["chat_template_kwargs"] = {"enable_thinking": False}
++        # Send both switches: Qwen/GLM templates read enable_thinking, DeepSeek reads thinking.
++        extra_params["chat_template_kwargs"] = {"enable_thinking": False, "thinking": False}
++    else:
++        # Without this branch a "thinking on" run silently inherits the server default (often off).
++        extra_params["chat_template_kwargs"] = {"enable_thinking": True, "thinking": True}
++        extra_params["reasoning_effort"] = "high"
+     if args.top_p is not None:
+         extra_params["top_p"] = args.top_p
+     if args.top_k is not None:
+diff --git a/src/tool_eval_bench/runner/throughput.py b/src/tool_eval_bench/runner/throughput.py
+index caaa64e..015a76e 100644
+--- a/src/tool_eval_bench/runner/throughput.py
++++ b/src/tool_eval_bench/runner/throughput.py
+@@ -430,7 +430,7 @@ async def warmup(
+         "temperature": 0.0,
+         # Disable thinking/reasoning to avoid long chain-of-thought delays.
+         # Supported by vLLM (chat_template_kwargs) and other backends (extra_body).
+-        "chat_template_kwargs": {"enable_thinking": False},
++        "chat_template_kwargs": {"enable_thinking": False, "thinking": False},
+     }
+     t0 = time.perf_counter()
+     async with httpx.AsyncClient(timeout=timeout) as client:
