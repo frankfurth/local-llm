@@ -1,0 +1,43 @@
+SPDX-License-Identifier: Apache-2.0
+Patch against vllm/parser/glm47_moe.py of vLLM commit 487ecf187d3dfe74d2cf6119a92881dba403c219
+(https://github.com/vllm-project/vllm). The patched file stays under the Apache License 2.0 with its
+original vLLM header. Apply inside the vLLM source tree (or the site-packages directory) with:
+    patch -p1 < glm47_moe.patch
+
+--- a/vllm/parser/glm47_moe.py
++++ b/vllm/parser/glm47_moe.py
+@@ -168,7 +168,8 @@
+         arg_converter=_glm47_arg_converter,
+         stream_arg_deltas=True,
+         tool_args_json=False,
+-        validate_tool_names=True,
++        # Pass unknown tool names through instead of dropping the call (agents with dynamic tool lists).
++        validate_tool_names=False,
+     )
+ 
+ 
+@@ -224,3 +225,24 @@
+         if not self.thinking_enabled:
+             return None, model_output
+         return super().extract_reasoning(model_output, request)
++
++
++    # With tool_choice "none" or no tools: keep only the think markers in the streaming grammar, so tool-call
++    # syntax the model writes anyway arrives as plain text instead of being swallowed.
++    def _check_skip_tool_parsing(self, request) -> None:
++        if getattr(request, "tool_choice", None) == "none" or not getattr(request, "tools", None):
++            if not getattr(self, "_literal_tools_disabled", False):
++                from dataclasses import replace
++                from vllm.parser.engine.streaming_parser_engine import StreamingParserEngine
++                config = self.parser_engine_config
++                keep = {"THINK_START", "THINK_END"}
++                config = replace(config,
++                    terminals={k:v for k,v in config.terminals.items() if k in keep},
++                    token_id_terminals={k:v for k,v in config.token_id_terminals.items() if k in keep},
++                    transitions={k:v for k,v in config.transitions.items() if k[1] in keep})
++                self.parser_engine_config = config
++                self._engine = StreamingParserEngine(config, self.model_tokenizer, initial_state=self._engine.state, vocab=self.vocab)
++                self._literal_tools_disabled = True
++            self._suppress_tool_calls = False
++        else:
++            super()._check_skip_tool_parsing(request)
