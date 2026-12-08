@@ -23,5 +23,5 @@ Notes:
   where a candidate's recipe asks for them, only at runtime, and reverted afterwards. Which candidate ran
   with which tunings is in its recipe.
 - An OOM guard (`earlyoom`, SIGTERM below 1 GiB available, SIGKILL below 0.5 GiB) ran during the DeepSeek
-  runs. It never fired.
+  runs (in the renek run only from about 17 minutes after the start). It never fired.
 - CUDA toolkit versions live inside the container images; see each recipe's image pin.

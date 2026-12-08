@@ -4,3 +4,28 @@ Third-party material in this repository
 Files listed here are derived from third-party projects. They keep their
 original license; the MIT License in LICENSE does not apply to them.
 
+
+dgx-spark-2x-tp2/recipes/glm53-knapcio/chat_template_thinking_switch.jinja
+  Derived from chat_template.jinja of nvidia/GLM-5.3-Flash-NVFP4
+  (https://huggingface.co/nvidia/GLM-5.3-Flash-NVFP4), MIT License.
+  Changed: thinking switch, reasoning_effort mapping, header comment.
+
+dgx-spark-2x-tp2/recipes/glm53-knapcio/glm47_moe.patch
+  Patch against vllm/parser/glm47_moe.py of vLLM
+  (https://github.com/vllm-project/vllm), Apache License 2.0.
+  The patch is distributed under the Apache License 2.0.
+
+bench/teb-thinking.patch
+  Patch against tool-eval-bench by SeraphimSerapis
+  (https://github.com/SeraphimSerapis/tool-eval-bench), MIT License.
+
+dgx-spark-2x-tp2/recipes/deepseek-v41-renek/start-rank.sh
+  The engine arguments and environment variables follow
+  HeNryous/deepseek-v41-1017-dgx-spark (serve/serve_example.sh) and
+  sudoingX/dgx-spark-deepseek-v41 (scripts/launch/dsv41_tp2.sh),
+  both Apache License 2.0. The script itself is ours (MIT).
+
+Not included, only referenced by URL and commit: the knapcio stack
+(knapcio/GLM-5.3-Flash-4x-DGX-Spark-TP4, MIT), model weights, container
+images and the drafter Markov cache. Their licenses apply where you
+download them.

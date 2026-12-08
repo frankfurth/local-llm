@@ -50,6 +50,17 @@ pip install ".[perf]"
 On the real engines we also checked the response side: with thinking off the answers carried 0 reasoning
 characters, with thinking on they carried a reasoning trace (see `methodology.md`).
 
+**What the published runs sent.** The off branch was the same in every run (false/false). The on branch
+differed between the two patched copies we used at the time:
+
+| Runs | on branch sent |
+|---|---|
+| GLM-5.3 knapcio | `{"enable_thinking": true, "thinking": true}` and `reasoning_effort: "high"` (as the patch above) |
+| DeepSeek Mia, LibertAIDAI, renek | `{"enable_thinking": true, "thinking": true}`, no `reasoning_effort` |
+
+On DeepSeek V4 both forms ask for the same mode: without a level the chat encoder renders effort high. In the
+renek settings probe true/true alone and true/true plus `reasoning_effort: "high"` gave the identical trace.
+
 ## Calls
 
 The API key goes in the environment variable `TOOL_EVAL_API_KEY`. `$MODE` is `--no-think --timeout 300`

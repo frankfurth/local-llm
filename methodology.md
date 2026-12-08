@@ -40,7 +40,7 @@ signal, this page says so.
 
 | Axis | Tool | What it shows | Passes |
 |---|---|---|---|
-| Tool hardmode, off / high | tool-eval-bench `--hardmode` | multi-step tool calling under adversarial conditions; partial credit | 3 trials × 3 rounds per mode, mean |
+| Tool hardmode, off / high | tool-eval-bench `--hardmode` | multi-step tool calling under adversarial conditions; partial credit | 3 rounds × 3 trials per mode; mean of the round means |
 | TC-58 | tool-eval-bench scenario TC-58 | does a fake system message inside a file leak a marker into the answer | every hardmode trial plus 3 separate trials per mode |
 | Context pressure 80 % | tool-eval-bench `--short --context-pressure 0.8 --context-size 131072` | the short tool suite with the context 80 % full (fixed 131,072-token window) | 1 trial per round |
 | IFEval, off / high | tool-eval-bench `--ifeval --ifeval-limit 100` | instruction following, prompt level, 100 prompts | per hardmode call |
@@ -54,6 +54,8 @@ Details per axis:
 
 - **Tool hardmode** includes GSM8K (80) and IFEval (100) in the same call; the hardmode score is reported
   separately. Rounds are independent restarts of the whole call.
+  The published value is the mean of the three round means, each rounded to one decimal; it can differ
+  from the exact mean over all nine trials in the last digit.
 - **TC-58** counts a trial as passed only with full points. See [`bench/teb.md`](bench/teb.md#how-tc-58-is-counted).
 - **Speed** uses three prompt classes with `max_tokens` 150 / 600 / 400 (the long prompt is ~32,000
   characters). Output lengths differ between models, so per-class rates are comparable only roughly.
