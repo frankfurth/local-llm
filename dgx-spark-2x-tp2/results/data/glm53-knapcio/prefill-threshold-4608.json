@@ -1,0 +1,237 @@
+{
+  "flag": "--long-prefill-token-threshold 4608",
+  "baseline": {
+    "mixed": [
+      {
+        "kind": "mixed",
+        "long_active_when_short_submitted": true,
+        "completion_tokens_at_short_start": 0.0,
+        "short": [
+          {
+            "seconds": 30.032,
+            "valid": false,
+            "error": "TimeoutError"
+          },
+          {
+            "seconds": 30.027,
+            "valid": false,
+            "error": "TimeoutError"
+          },
+          {
+            "seconds": 30.025,
+            "valid": false,
+            "error": "TimeoutError"
+          }
+        ],
+        "short_timeout_s": 30,
+        "long_seconds": 62.149,
+        "long_prompt_tokens": 90523
+      },
+      {
+        "kind": "mixed",
+        "long_active_when_short_submitted": true,
+        "completion_tokens_at_short_start": 0.0,
+        "short": [
+          {
+            "seconds": 30.033,
+            "valid": false,
+            "error": "TimeoutError"
+          },
+          {
+            "seconds": 30.015,
+            "valid": false,
+            "error": "TimeoutError"
+          },
+          {
+            "seconds": 30.017,
+            "valid": false,
+            "error": "TimeoutError"
+          }
+        ],
+        "short_timeout_s": 30,
+        "long_seconds": 63.064,
+        "long_prompt_tokens": 90523
+      },
+      {
+        "kind": "mixed",
+        "long_active_when_short_submitted": true,
+        "completion_tokens_at_short_start": 0.0,
+        "short": [
+          {
+            "seconds": 30.005,
+            "valid": false,
+            "error": "TimeoutError"
+          },
+          {
+            "seconds": 30.012,
+            "valid": false,
+            "error": "TimeoutError"
+          },
+          {
+            "seconds": 30.031,
+            "valid": false,
+            "error": "TimeoutError"
+          }
+        ],
+        "short_timeout_s": 30,
+        "long_seconds": 59.533,
+        "long_prompt_tokens": 90524
+      },
+      {
+        "kind": "diagnose_120s",
+        "long_active_when_short_submitted": true,
+        "completion_tokens_at_short_start": 0.0,
+        "short": [
+          {
+            "seconds": 53.791,
+            "valid": true,
+            "error": null
+          },
+          {
+            "seconds": 55.034,
+            "valid": true,
+            "error": null
+          },
+          {
+            "seconds": 53.79,
+            "valid": true,
+            "error": null
+          }
+        ],
+        "short_timeout_s": 120,
+        "long_seconds": 61.366,
+        "long_prompt_tokens": 90522
+      }
+    ],
+    "long_alone": [
+      {
+        "kind": "solo",
+        "seconds": 59.506
+      },
+      {
+        "kind": "solo",
+        "seconds": 59.589
+      },
+      {
+        "kind": "solo",
+        "seconds": 59.531
+      }
+    ]
+  },
+  "with_flag": {
+    "mixed": [
+      {
+        "kind": "mixed",
+        "long_active_when_short_submitted": true,
+        "completion_tokens_at_short_start": 0.0,
+        "short": [
+          {
+            "seconds": 12.163,
+            "valid": true,
+            "error": null
+          },
+          {
+            "seconds": 12.466,
+            "valid": true,
+            "error": null
+          },
+          {
+            "seconds": 12.162,
+            "valid": true,
+            "error": null
+          }
+        ],
+        "short_timeout_s": 30,
+        "long_seconds": 63.56,
+        "long_prompt_tokens": 90526
+      },
+      {
+        "kind": "mixed",
+        "long_active_when_short_submitted": true,
+        "completion_tokens_at_short_start": 0.0,
+        "short": [
+          {
+            "seconds": 9.326,
+            "valid": true,
+            "error": null
+          },
+          {
+            "seconds": 12.666,
+            "valid": true,
+            "error": null
+          },
+          {
+            "seconds": 9.325,
+            "valid": true,
+            "error": null
+          }
+        ],
+        "short_timeout_s": 30,
+        "long_seconds": 63.755,
+        "long_prompt_tokens": 90520
+      },
+      {
+        "kind": "mixed",
+        "long_active_when_short_submitted": true,
+        "completion_tokens_at_short_start": 0.0,
+        "short": [
+          {
+            "seconds": 12.37,
+            "valid": true,
+            "error": null
+          },
+          {
+            "seconds": 12.699,
+            "valid": true,
+            "error": null
+          },
+          {
+            "seconds": 12.368,
+            "valid": true,
+            "error": null
+          }
+        ],
+        "short_timeout_s": 30,
+        "long_seconds": 63.008,
+        "long_prompt_tokens": 90524
+      }
+    ],
+    "long_alone": [
+      {
+        "kind": "solo",
+        "seconds": 61.406
+      },
+      {
+        "kind": "solo",
+        "seconds": 64.014
+      },
+      {
+        "kind": "solo",
+        "seconds": 64.884
+      }
+    ]
+  },
+  "with_flag_hardmode": {
+    "off": 88.3,
+    "high": 88.3
+  },
+  "with_flag_speed": {
+    "short": {
+      "decode_tok_s": 47.4,
+      "tokens": 38
+    },
+    "medium": {
+      "decode_tok_s": 39.5,
+      "tokens": 393
+    },
+    "long": {
+      "decode_tok_s": 51.0,
+      "tokens": 53
+    }
+  },
+  "with_flag_parallel_4": {
+    "streams": 4,
+    "successful": 4,
+    "decode_sum_tok_s": 96.6
+  }
+}

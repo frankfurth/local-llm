@@ -1,0 +1,10 @@
+{
+  "candidate": "glm53-nvidia-sept",
+  "tool_hardmode": {"off": {"reported_score": 87, "trials": 3, "trial_mean": 88.3, "trial_stddev": 1.2}},
+  "tc58": {"points_per_trial": [2, 2, 2], "max_points": 2},
+  "speed_single_stream_thinking_off": {
+    "short": {"decode_tok_s": 24.2, "tokens": 34},
+    "medium": {"decode_tok_s": 19.9, "tokens": 363},
+    "long": {"decode_tok_s": 27.6, "tokens": 78}
+  }
+}

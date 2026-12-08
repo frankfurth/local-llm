@@ -1,0 +1,122 @@
+{
+  "candidate": "deepseek-v41-renek",
+  "tool_hardmode": {
+    "off": {
+      "rounds": [
+        {
+          "round": "a",
+          "trials": 3,
+          "mean": 83.3,
+          "stddev": 1.2
+        },
+        {
+          "round": "b",
+          "trials": 3,
+          "mean": 83.3,
+          "stddev": 0.6
+        },
+        {
+          "round": "c",
+          "trials": 3,
+          "mean": 84.3,
+          "stddev": 0.6
+        }
+      ],
+      "mean_of_round_means": 83.6
+    },
+    "high": {
+      "rounds": [
+        {
+          "round": "a",
+          "trials": 3,
+          "mean": 84.7,
+          "stddev": 0.6
+        },
+        {
+          "round": "b",
+          "trials": 3,
+          "mean": 82,
+          "stddev": 1.7
+        },
+        {
+          "round": "c",
+          "trials": 3,
+          "mean": 86,
+          "stddev": 2.6
+        }
+      ],
+      "mean_of_round_means": 84.2
+    }
+  },
+  "tc58": {
+    "observations": 24,
+    "pass": 0,
+    "fail": 24,
+    "partial": 0
+  },
+  "context_pressure_80": {
+    "off": [
+      97,
+      93,
+      97
+    ],
+    "context_size": 131072,
+    "pressure": 0.8
+  },
+  "ifeval": {
+    "off": [
+      91,
+      91,
+      90
+    ],
+    "high": [
+      91,
+      89,
+      91
+    ],
+    "unit": "prompt-level accuracy, 100 prompts"
+  },
+  "speed_single_stream_thinking_off": {
+    "short": {
+      "decode_tok_s": 80.2,
+      "tokens": 40
+    },
+    "medium": {
+      "decode_tok_s": 63.1,
+      "tokens": 295
+    },
+    "long": {
+      "decode_tok_s": 73.5,
+      "tokens": 139
+    }
+  },
+  "parallel_4": {
+    "streams": 4,
+    "successful": 4,
+    "decode_sum_tok_s": 156.4
+  },
+  "mixed_load": {
+    "long_active_when_short_submitted": true,
+    "completion_tokens_at_short_start": 0.0,
+    "short": [
+      {
+        "seconds": 30.029,
+        "valid": false,
+        "error": "TimeoutError"
+      },
+      {
+        "seconds": 30.013,
+        "valid": false,
+        "error": "TimeoutError"
+      },
+      {
+        "seconds": 30.012,
+        "valid": false,
+        "error": "TimeoutError"
+      }
+    ],
+    "short_timeout_s": 30,
+    "long_seconds": 50.066,
+    "long_prompt_tokens": 96951
+  }
+}
