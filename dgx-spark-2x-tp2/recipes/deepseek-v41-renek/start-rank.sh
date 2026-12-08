@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: Apache-2.0
+# Engine arguments and environment from HeNryous/deepseek-v41-1017-dgx-spark and sudoingX/dgx-spark-deepseek-v41
+# (both Apache-2.0); see NOTICE.
 # DeepSeek-V4.1-Flash-1017, EXL3 2.75 bpw (HeNryous) on vLLM-EXL3, tensor parallel 2 over two DGX Spark.
 #   bash start-rank.sh <0|1> check    read-only: checks every dependency and names what is missing (default)
 #   bash start-rank.sh <0|1> jit      build the JIT kernels once per node before the first start (GPU must be free)

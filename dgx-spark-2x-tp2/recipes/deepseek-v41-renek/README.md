@@ -14,7 +14,10 @@ Results: [`../../results/deepseek-v41-renek.md`](../../results/deepseek-v41-rene
 | Drafter Markov cache | `data/dspark/markov_top_tokens.json` of the launcher repo at the pin above, sha256 `0b6e71e638abd5abce2db433965bb5ff523cbbe92ed7ae54324a50ccaeffa19a` | launcher repo; not copied here |
 | Chat format | the image's built-in Python encoder `vllm/tokenizers/deepseek_v41_encoding.py`, sha256 `abfe2a1aa76d235bad273fe144d18919d8ef77c3709857bb523ef69f75cdfc6b`; no Jinja template | inside the image |
 
-Everything the start needs has a public source; this run is reproducible with the scripts below.
+Everything the start needs has a public source, and the run can be repeated with the scripts below.
+
+**Not fully reproducible:** **image build**: the image is pullable by digest, but the source commit it was built
+from is not pinned, so it cannot be rebuilt from source.
 
 ## Files in this folder
 

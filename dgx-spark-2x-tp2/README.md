@@ -68,12 +68,15 @@ the 5 s target is missed.
 
 ## Recipes
 
-| Candidate | Recipe |
-|---|---|
-| GLM-5.3-Flash NVFP4, knapcio stack | [`recipes/glm53-knapcio/`](recipes/glm53-knapcio/README.md) |
-| DeepSeek-V4.1-Flash-1017, Mia EXL3-EAQ 2.9 bpw, TensorFold | [`recipes/deepseek-v41-mia/`](recipes/deepseek-v41-mia/README.md) |
-| DeepSeek-V4.1-Flash-1017, LibertAIDAI EXL3 2.9 bpw, TensorFold | [`recipes/deepseek-v41-libertaidai/`](recipes/deepseek-v41-libertaidai/README.md) |
-| DeepSeek-V4.1-Flash-1017, renek EXL3 2.75 bpw, vLLM-EXL3 | [`recipes/deepseek-v41-renek/`](recipes/deepseek-v41-renek/README.md) |
+Every recipe pins what we could pin and says what we could not. No candidate is fully reproducible from public
+sources alone:
+
+| Candidate | Recipe | Not fully reproducible |
+|---|---|---|
+| GLM-5.3-Flash NVFP4, knapcio stack | [`recipes/glm53-knapcio/`](recipes/glm53-knapcio/README.md) | image (build commit not recorded), dense replacement and FP8 drafter (rebuild not verified byte-identical), TP2 start script (not published; recorded command line given) |
+| DeepSeek-V4.1-Flash-1017, Mia EXL3-EAQ 2.9 bpw, TensorFold | [`recipes/deepseek-v41-mia/`](recipes/deepseek-v41-mia/README.md) | image (local build, no registry digest) |
+| DeepSeek-V4.1-Flash-1017, LibertAIDAI EXL3 2.9 bpw, TensorFold | [`recipes/deepseek-v41-libertaidai/`](recipes/deepseek-v41-libertaidai/README.md) | image (local build, no registry digest) |
+| DeepSeek-V4.1-Flash-1017, renek EXL3 2.75 bpw, vLLM-EXL3 | [`recipes/deepseek-v41-renek/`](recipes/deepseek-v41-renek/README.md) | image build (pullable by digest, source commit not pinned) |
 
 ## Credits
 

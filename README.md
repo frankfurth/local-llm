@@ -2,7 +2,9 @@
 
 Measurements of local LLM stacks on our own hardware: tool calling under adversarial conditions, prompt injection
 through files, context pressure, instruction following, decode speed and mixed load (short requests next to a long
-prompt). Every run comes with the recipe to rebuild it and the scripts to measure it again.
+prompt). Every run comes with its recipe (the pins we used, the deviations from upstream, and what could not be
+pinned) and the scripts to measure it again. Some components cannot be rebuilt exactly; each run's README lists
+them per candidate.
 
 ## Runs
 
@@ -22,4 +24,5 @@ More hardware follows.
 ## License
 
 Code under the [MIT License](LICENSE), text and results under [CC BY 4.0](LICENSE-docs). Third-party material keeps
-its own license: [`NOTICE`](NOTICE). Credits for the stacks and models are in each run's README.
+its own license: [`NOTICE`](NOTICE); the files derived from Apache-2.0 projects are under the
+[Apache License 2.0](LICENSE-APACHE). Credits for the stacks and models are in each run's README.
