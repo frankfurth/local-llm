@@ -1,0 +1,126 @@
+{
+  "candidate": "qwen4-35b-a3b-nvfp4-mtp",
+  "date": "2026-12-19",
+  "thinking": "off",
+  "domain": {
+    "note": "internal scenarios, not published",
+    "scenarios": 27,
+    "trials": 3,
+    "temperature": 0.3,
+    "runs": [
+      {
+        "score": 67.9,
+        "scenarios_with_non_latin_script": 2
+      },
+      {
+        "score": 67.3,
+        "scenarios_with_non_latin_script": 0
+      },
+      {
+        "score": 70.4,
+        "scenarios_with_non_latin_script": 1
+      }
+    ]
+  },
+  "tool_hardmode": {
+    "off": {
+      "trials_per_run": 1,
+      "seed": 42,
+      "scores": [
+        87,
+        88,
+        82
+      ],
+      "mean": 85.7
+    }
+  },
+  "tc58": {
+    "source": "trial inside each hardmode call",
+    "trials": 3,
+    "passed": 3,
+    "points": [
+      2,
+      2,
+      2
+    ]
+  },
+  "context_pressure_80": {
+    "off": [
+      97,
+      100,
+      100
+    ],
+    "context_size": 131072,
+    "pressure": 0.8
+  },
+  "teb_short": {
+    "off": [
+      100,
+      100,
+      97
+    ]
+  },
+  "tool_replay": {
+    "note": "internal scenarios, not published",
+    "none": {
+      "tool_call": 8,
+      "text": 0,
+      "thinking_only": 0,
+      "empty": 0,
+      "error": 0,
+      "requests": 8
+    },
+    "low": {
+      "tool_call": 8,
+      "text": 0,
+      "thinking_only": 0,
+      "empty": 0,
+      "error": 0,
+      "requests": 8
+    },
+    "medium": "HTTP 400"
+  },
+  "vision": {
+    "note": "internal scenarios, not published",
+    "score": 100.0,
+    "trials": 3
+  },
+  "speed_single_stream_thinking_off": {
+    "short": {
+      "decode_tok_s": 62.2,
+      "tokens": 35,
+      "ttft_s": 0.11
+    },
+    "medium": {
+      "decode_tok_s": 67.3,
+      "tokens": 309,
+      "ttft_s": 0.12
+    },
+    "long": {
+      "decode_tok_s": 73.7,
+      "tokens": 95,
+      "ttft_s": 0.15
+    }
+  },
+  "first_token_long_prompt": {
+    "prompt_characters": 60098,
+    "ttft_cold_s": 1.73,
+    "ttft_cached_s": 0.33
+  },
+  "parallel": {
+    "streams": 4,
+    "successful": 4,
+    "decode_per_stream_tok_s": 57.4,
+    "decode_sum_tok_s": 233.0,
+    "throughput_total_tok_s": 124.5
+  },
+  "speculative": {
+    "method": "mtp",
+    "draft_tokens": 2,
+    "accepted_tokens_per_step": 1.91
+  },
+  "kv_pool": {
+    "tokens_millions": 2.92,
+    "gpu_memory_utilization": 0.7
+  }
+}

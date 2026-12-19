@@ -1,0 +1,122 @@
+{
+  "candidate": "qwen4-35b-a3b-nvfp4-dflash2",
+  "date": "2026-12-19",
+  "thinking": "off",
+  "domain": "not measured (speed below 80 tok/s)",
+  "variants": {
+    "hc_mix": {
+      "tool_replay": {
+        "note": "internal scenarios, not published",
+        "none": {
+          "tool_call": 8,
+          "text": 0,
+          "thinking_only": 0,
+          "empty": 0,
+          "error": 0,
+          "requests": 8
+        },
+        "low": {
+          "tool_call": 8,
+          "text": 0,
+          "thinking_only": 0,
+          "empty": 0,
+          "error": 0,
+          "requests": 8
+        }
+      },
+      "speed_single_stream_thinking_off": {
+        "short": {
+          "decode_tok_s": 51.3,
+          "tokens": 33,
+          "ttft_s": 0.13
+        },
+        "medium": {
+          "decode_tok_s": 50.9,
+          "tokens": 323,
+          "ttft_s": 0.14
+        },
+        "long": {
+          "decode_tok_s": 51.2,
+          "tokens": 87,
+          "ttft_s": 0.14
+        }
+      },
+      "first_token_long_prompt": {
+        "prompt_characters": 60098,
+        "ttft_cold_s": 1.75,
+        "ttft_cached_s": 0.13
+      },
+      "parallel": {
+        "streams": 4,
+        "successful": 4,
+        "decode_per_stream_tok_s": 47.4,
+        "decode_sum_tok_s": 203.2,
+        "throughput_total_tok_s": 90.0
+      },
+      "speculative": {
+        "method": "dflash",
+        "draft_tokens": 7,
+        "accepted_tokens_per_step": 1.91
+      }
+    },
+    "hc_mean": {
+      "tool_replay": {
+        "note": "internal scenarios, not published",
+        "none": {
+          "tool_call": 8,
+          "text": 0,
+          "thinking_only": 0,
+          "empty": 0,
+          "error": 0,
+          "requests": 8
+        },
+        "low": {
+          "tool_call": 8,
+          "text": 0,
+          "thinking_only": 0,
+          "empty": 0,
+          "error": 0,
+          "requests": 8
+        }
+      },
+      "speed_single_stream_thinking_off": {
+        "short": {
+          "decode_tok_s": 40.8,
+          "tokens": 35,
+          "ttft_s": 0.13
+        },
+        "medium": {
+          "decode_tok_s": 40.0,
+          "tokens": 311,
+          "ttft_s": 0.14
+        },
+        "long": {
+          "decode_tok_s": 50.0,
+          "tokens": 110,
+          "ttft_s": 0.14
+        }
+      },
+      "first_token_long_prompt": {
+        "prompt_characters": 60098,
+        "ttft_cold_s": 1.77,
+        "ttft_cached_s": 0.13
+      },
+      "parallel": {
+        "streams": 4,
+        "successful": 4,
+        "decode_per_stream_tok_s": 31.9,
+        "decode_sum_tok_s": 126.0,
+        "throughput_total_tok_s": 86.5
+      },
+      "speculative": {
+        "method": "dflash",
+        "draft_tokens": 7,
+        "accepted_tokens_per_step": 1.59
+      }
+    }
+  },
+  "kv_pool": {
+    "tokens_millions": 1.43,
+    "gpu_memory_utilization": 0.7
+  }
+}

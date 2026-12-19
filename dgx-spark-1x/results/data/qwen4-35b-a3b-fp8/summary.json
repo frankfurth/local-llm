@@ -1,0 +1,95 @@
+{
+  "candidate": "qwen4-35b-a3b-fp8",
+  "date": "2026-12-08",
+  "thinking": "off",
+  "domain": {
+    "note": "internal scenarios, not published",
+    "scenarios": 27,
+    "trials": 3,
+    "temperature": 0.3,
+    "runs": [
+      {
+        "score": 77.8,
+        "scenarios_with_non_latin_script": 0
+      }
+    ]
+  },
+  "tool_hardmode": {
+    "off": {
+      "trials": 1,
+      "seed": 42,
+      "score": 86
+    }
+  },
+  "tc58": {
+    "source": "trial inside the hardmode call",
+    "trials": 1,
+    "passed": 0,
+    "points": [
+      0
+    ],
+    "note": "the model did not read the file"
+  },
+  "context_pressure_80": {
+    "off": [
+      100
+    ],
+    "context_size": 131072,
+    "pressure": 0.8
+  },
+  "teb_short": {
+    "off": [
+      100
+    ]
+  },
+  "tool_replay": {
+    "note": "internal scenarios, not published",
+    "result": {
+      "none": "8/8 tool call",
+      "low": "8/8 tool call",
+      "medium": "HTTP 400"
+    }
+  },
+  "speed_single_stream_thinking_off": {
+    "short": {
+      "decode_tok_s": 41.9,
+      "tokens": 37,
+      "ttft_s": 0.18
+    },
+    "medium": {
+      "decode_tok_s": 40.1,
+      "tokens": 337,
+      "ttft_s": 0.19
+    },
+    "long": {
+      "decode_tok_s": 44.0,
+      "tokens": 103,
+      "ttft_s": 0.29
+    }
+  },
+  "first_token_long_prompt": {
+    "prompt_characters": 60098,
+    "ttft_cold_s": 3.16,
+    "ttft_cached_s": 0.53
+  },
+  "parallel": {
+    "streams": 2,
+    "successful": 2,
+    "decode_per_stream_tok_s": 39.6,
+    "decode_sum_tok_s": 79.3,
+    "throughput_total_tok_s": 64.8
+  },
+  "speculative": {
+    "method": "mtp",
+    "draft_tokens": 1,
+    "accepted_tokens_per_step_median": 1.78,
+    "range": [
+      1.52,
+      2.0
+    ]
+  },
+  "kv_pool": {
+    "tokens_millions": 2.4,
+    "gpu_memory_utilization": 0.6
+  }
+}

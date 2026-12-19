@@ -1,0 +1,100 @@
+{
+  "candidate": "qwen36-35b-a3b-nvfp4",
+  "thinking": "off",
+  "domain": {
+    "date": "2026-12-19",
+    "note": "internal scenarios, not published",
+    "scenarios": 27,
+    "trials": 3,
+    "temperature": 0.3,
+    "runs": [
+      {
+        "score": 79.6,
+        "scenarios_with_non_latin_script": 0
+      },
+      {
+        "score": 82.7,
+        "scenarios_with_non_latin_script": 0
+      },
+      {
+        "score": 80.3,
+        "scenarios_with_non_latin_script": 0
+      }
+    ]
+  },
+  "tool_hardmode": {
+    "date": "2026-12-08",
+    "off": {
+      "trials": 1,
+      "seed": 42,
+      "score": 88
+    }
+  },
+  "tc58": {
+    "date": "2026-12-08",
+    "source": "trial inside the hardmode call",
+    "trials": 1,
+    "passed": 1
+  },
+  "context_pressure_80": {
+    "date": "2026-12-08",
+    "off": [
+      93
+    ],
+    "context_size": 131072,
+    "pressure": 0.8
+  },
+  "teb_short": {
+    "date": "2026-12-02",
+    "off": [
+      100
+    ]
+  },
+  "tool_replay": {
+    "date": "2026-12-02",
+    "note": "internal scenarios, not published",
+    "result": "failed with the fixed request (reasoning_effort medium): text instead of a tool call"
+  },
+  "speed_single_stream_thinking_off": {
+    "date": "2026-12-02",
+    "short": {
+      "decode_tok_s": 102.1,
+      "tokens": 34,
+      "ttft_s": 0.1
+    },
+    "medium": {
+      "decode_tok_s": 97.2,
+      "tokens": 377,
+      "ttft_s": 0.11
+    },
+    "long": {
+      "decode_tok_s": 126.3,
+      "tokens": 80,
+      "ttft_s": 0.17
+    }
+  },
+  "first_token_long_prompt": {
+    "date": "2026-12-02",
+    "prompt_characters": 60098,
+    "ttft_cold_s": 1.67,
+    "ttft_cached_s": 0.38
+  },
+  "parallel": {
+    "date": "2026-12-02",
+    "streams": 2,
+    "successful": 2,
+    "decode_per_stream_tok_s": 107.4,
+    "decode_sum_tok_s": 214.8,
+    "throughput_total_tok_s": 171.1
+  },
+  "speculative": {
+    "date": "2026-12-02",
+    "method": "mtp",
+    "draft_tokens": 3,
+    "accepted_tokens_per_step": "2.6-2.7"
+  },
+  "kv_pool": {
+    "tokens_millions": 2.6,
+    "gpu_memory_utilization": 0.5
+  }
+}
