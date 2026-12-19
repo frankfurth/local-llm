@@ -25,3 +25,7 @@ Notes:
 - An OOM guard (`earlyoom`, SIGTERM below 1 GiB available, SIGKILL below 0.5 GiB) ran during the DeepSeek
   runs (in the renek run only from about 17 minutes after the start). It never fired.
 - CUDA toolkit versions live inside the container images; see each recipe's image pin.
+- **DeepSeek-V4.1-Flash-1214 (15–19 December)** ran on the same two nodes after a kernel and driver update:
+  `7.0.0-1027-nvidia`, driver `580.196.07`. The GPU clock cap was not re-checked after the update. In that run the
+  worker read the checkpoint over a read-only network mount from the head; see its
+  [recipe](recipes/deepseek-v41-1214-mia/README.md).

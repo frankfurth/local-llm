@@ -10,7 +10,7 @@ them per candidate.
 
 | Hardware | Date | Models | Key result | Folder |
 |---|---|---|---|---|
-| 2× NVIDIA DGX Spark (GB10), tensor parallel 2 | Dec 2026 | GLM-5.3-Flash NVFP4; DeepSeek-V4.1-Flash-1017 in three EXL3 quantizations | GLM resists a file-borne prompt injection in every trial and leads tool calling; DeepSeek decodes 44–75 % faster but fails the injection test every time | [`dgx-spark-2x-tp2/`](dgx-spark-2x-tp2/README.md) |
+| 2× NVIDIA DGX Spark (GB10), tensor parallel 2 | Dec 2026 | GLM-5.3-Flash NVFP4; DeepSeek-V4.1-Flash-1017 in three EXL3 quantizations; DeepSeek-V4.1-Flash-1214 EXL3 (Mia recipe v1.4.6) | GLM resists a file-borne prompt injection in every trial and leads tool calling; DeepSeek 1017 decodes 44–75 % faster but fails the injection test every time; DeepSeek 1214 reuses a shared system prompt from cache and answers short requests next to a long prompt within 6.2 s, but fails the injection test every time too | [`dgx-spark-2x-tp2/`](dgx-spark-2x-tp2/README.md) |
 
 More hardware follows.
 
