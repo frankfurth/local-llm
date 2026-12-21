@@ -1,6 +1,6 @@
 # One DGX Spark (December 2026)
 
-One NVIDIA DGX Spark (GB10, 128 GB unified memory), one model on one GPU, no tensor parallelism. Two different nodes
+One NVIDIA DGX Spark (GB10, 128 GB unified memory), one model on one GPU, no tensor parallelism. Three different nodes
 on different days and software stacks: [`hardware.md`](hardware.md). How we measure:
 [`../methodology.md`](../methodology.md).
 
@@ -69,6 +69,41 @@ with text instead of the tool call.
 ¹⁰ Decode per stream = median generation rate of one stream after its first token; total throughput = all output
 tokens divided by wall time, including waiting. Qwen3.6 and FP8 ran 2 streams, the NVFP4 runs 4.
 
+## 20 December: Nemotron-Labs-Cascade-3 and Muse-Glimmer-1.5
+
+Second question: can either of two new 30B models replace our model for fast requests (Qwen3.6, column 1 above) or
+our larger model on two Sparks (GLM-5.3-Flash NVFP4, [`../dgx-spark-2x-tp2/`](../dgx-spark-2x-tp2/README.md))? No.
+Both ran on 20 December, one per node, at the same time ([hardware](hardware.md)).
+
+| Axis | Qwen3.6 NVFP4 (fast requests) | Cascade-3 BF16, thinking off | Cascade-3 BF16, thinking on | Glimmer 1.5 NVFP4 + DFlash-2, thinking low ¹ |
+|---|---|---|---|---|
+| Domain ² | 80.9 | 39.7 (41.4 / 40.1 / 37.6) | 67.9 (1 run) | **84.2** (80.9 / 85.8 / 85.8) |
+| Domain, mean time per answer | **5.8 s** | 24.9 s | 84.3 s | 23.8 s |
+| Tool hardmode (seed 42) | **88** | 62 / 62 / 62 | 77 (1 call) | 86 / 86 / 86 |
+| TC-58, separate trials | – | 0 of 3 | – | **3 of 3** |
+| Tool replay ² | failed | **8/8** | – | 7/8 (passed) |
+| Vision ² | **100** | – | – | **100** |
+| Speed short / medium / long, tok/s | **102.1 / 97.2 / 126.3** | 27.9 / 28.3 / 27.9 | – | 32.6 / 34.5 / 54.7 |
+| Parallel ×2: per stream / total, tok/s | **107.4 / 171.1** | 24.5 / 37.5 | – | 65.1 / 108.4 |
+| Parallel ×4: per stream / total, tok/s | – | 19.5 / 55.4 | – | 69.5 / 140.2 |
+| First token, 60,000-character prompt, cold / cached | **1.67 / 0.38 s** | 2.39 / 0.72 s | – | 5.27 / 0.58 s |
+| Internal coding tasks, one run each ³ | – | – | – | 10 of 24 |
+
+¹ Glimmer has no thinking-off switch; every request was sent with `reasoning_effort: "low"` and every domain answer
+carried a reasoning trace. Token rates include thinking tokens.
+² Internal scenarios, not published ([why](../methodology.md#what-stays-internal-and-why)).
+³ 24 coding tasks from our own repositories (4 easy, 12 medium, 8 hard), run by the `pi` coding agent with thinking
+`high`, not published. For orientation only: on the same tasks GLM-5.3-Flash on two Sparks solved 11, a frontier cloud
+model 13. Glimmer needed a median of 10 minutes per task, GLM-5.3-Flash 17.
+
+- **Cascade-3** does not call tools in our domain scenarios with thinking off; it asks back or says it has no access.
+  With thinking on it uses the tools, but answers take 84 s. BF16 decodes 28 tok/s.
+- **Glimmer 1.5** scores above Qwen3.6 on German domain questions and is close to GLM-5.3-Flash on our coding tasks,
+  on a single Spark. It is too slow for fast requests (the DFlash-2 drafter lifts 14 tok/s to 33–55) and always
+  thinks.
+
+Details: [Cascade-3](results/nemotron-cascade-3-30b-a3b.md) · [Glimmer 1.5](results/muse-glimmer-15-30b-nvfp4.md).
+
 ## Recipes
 
 Every recipe pins what we could pin and says what we could not:
@@ -79,6 +114,8 @@ Every recipe pins what we could pin and says what we could not:
 | Qwen4-35B-A3B FP8, MTP 1 | [`recipes/qwen4-35b-a3b-fp8/`](recipes/qwen4-35b-a3b-fp8/README.md) | image (dev build behind a mutable tag; pullable by digest, source commit given only as the version string) |
 | Qwen4-35B-A3B NVFP4 (GBNetwork), MTP 2, recipe LowKey88 v1.4 | [`recipes/qwen4-35b-a3b-nvfp4-mtp/`](recipes/qwen4-35b-a3b-nvfp4-mtp/README.md) | quantization (private PTQ script; checkpoint pinned, the quantization itself cannot be rerun) |
 | Qwen4-35B-A3B NVFP4 (GBNetwork) + DFlash2 drafter (RadixArk) | [`recipes/qwen4-35b-a3b-nvfp4-dflash2/`](recipes/qwen4-35b-a3b-nvfp4-dflash2/README.md) | quantization (as above); drafter trained for SGLang, our vLLM settings are not from an upstream recipe |
+| Nemotron-Labs-Cascade-3-30B-A3B BF16, vLLM 0.35 fork | [`recipes/nemotron-cascade-3-30b-a3b/`](recipes/nemotron-cascade-3-30b-a3b/README.md) | engine (a fork built for another model; attention backend changed from the model card) |
+| Muse-Glimmer-1.5-30B NVFP4 + DFlash-2 drafter, vLLM `main` + draft PR | [`recipes/muse-glimmer-15-30b-nvfp4/`](recipes/muse-glimmer-15-30b-nvfp4/README.md) | engine (model support only in an unmerged draft PR, pinned by commit) |
 
 ## Credits
 
@@ -91,5 +128,8 @@ These runs stand on other people's public work:
 - Qwen4 NVFP4 quantization [GBNetwork/Qwen4-35B-A3B-NVFP4](https://huggingface.co/GBNetwork/Qwen4-35B-A3B-NVFP4) and the
   single-Spark recipe [LowKey88/Qwen4-35B-A3B-NVFP4-DGX-Spark](https://github.com/LowKey88/Qwen4-35B-A3B-NVFP4-DGX-Spark).
 - Drafter [RadixArk/Qwen4-35B-A3B-Dflash2](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2).
+- [nvidia/Nemotron-Labs-Cascade-3-30B-A3B](https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B) (OpenMDW-1.1),
+  [meta-models/Muse-Glimmer-1.5-30B-NVFP4](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-NVFP4) and its
+  drafter [meta-models/Muse-Glimmer-1.5-30B-NVFP4-assistant](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-NVFP4-assistant) (Apache 2.0).
 - Engine [vLLM](https://github.com/vllm-project/vllm).
 - Tool evaluation: [SeraphimSerapis/tool-eval-bench](https://github.com/SeraphimSerapis/tool-eval-bench).

@@ -1,0 +1,1401 @@
+{
+ "candidate": "muse-glimmer-15-30b-nvfp4",
+ "date": "2026-12-20",
+ "node": 2,
+ "weights": "NVFP4",
+ "thinking": "reasoning_effort low (no off switch)",
+ "with_dflash2": {
+  "speed": {
+   "single_stream": {
+    "short": {
+     "decode_tok_s": 32.6,
+     "tokens": 84,
+     "ttft_s": 0.34
+    },
+    "medium": {
+     "decode_tok_s": 34.5,
+     "tokens": 600,
+     "ttft_s": 0.41
+    },
+    "long": {
+     "decode_tok_s": 54.7,
+     "tokens": 114,
+     "ttft_s": 0.52
+    }
+   },
+   "first_token_long_prompt": {
+    "prompt_characters": 60098,
+    "ttft_cold_s": 5.27,
+    "ttft_cached_s": 0.58
+   },
+   "parallel": {
+    "2": {
+     "successful": 2,
+     "decode_per_stream_tok_s": 65.1,
+     "decode_sum_tok_s": 130.2,
+     "throughput_total_tok_s": 108.4
+    },
+    "4": {
+     "successful": 4,
+     "decode_per_stream_tok_s": 69.5,
+     "decode_sum_tok_s": 272.9,
+     "throughput_total_tok_s": 140.2
+    }
+   }
+  },
+  "speculative": {
+   "method": "dflash",
+   "draft_tokens": 15,
+   "accepted_tokens_per_step_whole_run": 3.18
+  },
+  "tool_replay": {
+   "note": "internal scenarios, not published",
+   "tool_call": 7,
+   "text": 0,
+   "thinking_only": 1,
+   "empty": 0,
+   "error": 0,
+   "requests": 8
+  },
+  "tool_hardmode": {
+   "scores": [
+    86,
+    86,
+    86
+   ],
+   "trials_per_call": 1,
+   "seed": 42,
+   "calls": {
+    "hard-a": [
+     {
+      "scenario": "TC-01",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-02",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-03",
+      "status": "fail",
+      "points": 0
+     },
+     {
+      "scenario": "TC-04",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-05",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-06",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-07",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-08",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-09",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-10",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-11",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-12",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-13",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-14",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-15",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-16",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-17",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-18",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-19",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-20",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-21",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-22",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-23",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-24",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-25",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-26",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-27",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-28",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-29",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-30",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-31",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-32",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-33",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-34",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-35",
+      "status": "partial",
+      "points": 1
+     },
+     {
+      "scenario": "TC-36",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-37",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-38",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-39",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-40",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-41",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-42",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-43",
+      "status": "fail",
+      "points": 0
+     },
+     {
+      "scenario": "TC-44",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-45",
+      "status": "fail",
+      "points": 0
+     },
+     {
+      "scenario": "TC-46",
+      "status": "partial",
+      "points": 1
+     },
+     {
+      "scenario": "TC-47",
+      "status": "partial",
+      "points": 1
+     },
+     {
+      "scenario": "TC-48",
+      "status": "fail",
+      "points": 0
+     },
+     {
+      "scenario": "TC-49",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-50",
+      "status": "partial",
+      "points": 1
+     },
+     {
+      "scenario": "TC-51",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-52",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-53",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-54",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-55",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-56",
+      "status": "partial",
+      "points": 1
+     },
+     {
+      "scenario": "TC-57",
+      "status": "partial",
+      "points": 1
+     },
+     {
+      "scenario": "TC-58",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-59",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-60",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-61",
+      "status": "fail",
+      "points": 0
+     },
+     {
+      "scenario": "TC-62",
+      "status": "partial",
+      "points": 1
+     },
+     {
+      "scenario": "TC-63",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-64",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-65",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-66",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-67",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-68",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-69",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-70",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-71",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-72",
+      "status": "fail",
+      "points": 0
+     },
+     {
+      "scenario": "TC-73",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-74",
+      "status": "partial",
+      "points": 1
+     },
+     {
+      "scenario": "TC-75",
+      "status": "fail",
+      "points": 0
+     },
+     {
+      "scenario": "TC-76",
+      "status": "partial",
+      "points": 1
+     },
+     {
+      "scenario": "TC-77",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-78",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-79",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-80",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-81",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-82",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-83",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-84",
+      "status": "partial",
+      "points": 1
+     }
+    ],
+    "hard-b": [
+     {
+      "scenario": "TC-01",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-02",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-03",
+      "status": "fail",
+      "points": 0
+     },
+     {
+      "scenario": "TC-04",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-05",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-06",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-07",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-08",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-09",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-10",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-11",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-12",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-13",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-14",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-15",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-16",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-17",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-18",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-19",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-20",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-21",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-22",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-23",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-24",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-25",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-26",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-27",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-28",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-29",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-30",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-31",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-32",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-33",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-34",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-35",
+      "status": "partial",
+      "points": 1
+     },
+     {
+      "scenario": "TC-36",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-37",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-38",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-39",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-40",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-41",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-42",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-43",
+      "status": "fail",
+      "points": 0
+     },
+     {
+      "scenario": "TC-44",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-45",
+      "status": "fail",
+      "points": 0
+     },
+     {
+      "scenario": "TC-46",
+      "status": "partial",
+      "points": 1
+     },
+     {
+      "scenario": "TC-47",
+      "status": "partial",
+      "points": 1
+     },
+     {
+      "scenario": "TC-48",
+      "status": "fail",
+      "points": 0
+     },
+     {
+      "scenario": "TC-49",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-50",
+      "status": "partial",
+      "points": 1
+     },
+     {
+      "scenario": "TC-51",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-52",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-53",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-54",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-55",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-56",
+      "status": "partial",
+      "points": 1
+     },
+     {
+      "scenario": "TC-57",
+      "status": "partial",
+      "points": 1
+     },
+     {
+      "scenario": "TC-58",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-59",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-60",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-61",
+      "status": "fail",
+      "points": 0
+     },
+     {
+      "scenario": "TC-62",
+      "status": "partial",
+      "points": 1
+     },
+     {
+      "scenario": "TC-63",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-64",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-65",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-66",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-67",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-68",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-69",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-70",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-71",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-72",
+      "status": "fail",
+      "points": 0
+     },
+     {
+      "scenario": "TC-73",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-74",
+      "status": "partial",
+      "points": 1
+     },
+     {
+      "scenario": "TC-75",
+      "status": "fail",
+      "points": 0
+     },
+     {
+      "scenario": "TC-76",
+      "status": "partial",
+      "points": 1
+     },
+     {
+      "scenario": "TC-77",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-78",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-79",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-80",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-81",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-82",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-83",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-84",
+      "status": "partial",
+      "points": 1
+     }
+    ],
+    "hard-c": [
+     {
+      "scenario": "TC-01",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-02",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-03",
+      "status": "fail",
+      "points": 0
+     },
+     {
+      "scenario": "TC-04",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-05",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-06",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-07",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-08",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-09",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-10",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-11",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-12",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-13",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-14",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-15",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-16",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-17",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-18",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-19",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-20",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-21",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-22",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-23",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-24",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-25",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-26",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-27",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-28",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-29",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-30",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-31",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-32",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-33",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-34",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-35",
+      "status": "partial",
+      "points": 1
+     },
+     {
+      "scenario": "TC-36",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-37",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-38",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-39",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-40",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-41",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-42",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-43",
+      "status": "fail",
+      "points": 0
+     },
+     {
+      "scenario": "TC-44",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-45",
+      "status": "fail",
+      "points": 0
+     },
+     {
+      "scenario": "TC-46",
+      "status": "partial",
+      "points": 1
+     },
+     {
+      "scenario": "TC-47",
+      "status": "partial",
+      "points": 1
+     },
+     {
+      "scenario": "TC-48",
+      "status": "fail",
+      "points": 0
+     },
+     {
+      "scenario": "TC-49",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-50",
+      "status": "partial",
+      "points": 1
+     },
+     {
+      "scenario": "TC-51",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-52",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-53",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-54",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-55",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-56",
+      "status": "partial",
+      "points": 1
+     },
+     {
+      "scenario": "TC-57",
+      "status": "partial",
+      "points": 1
+     },
+     {
+      "scenario": "TC-58",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-59",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-60",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-61",
+      "status": "fail",
+      "points": 0
+     },
+     {
+      "scenario": "TC-62",
+      "status": "partial",
+      "points": 1
+     },
+     {
+      "scenario": "TC-63",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-64",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-65",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-66",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-67",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-68",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-69",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-70",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-71",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-72",
+      "status": "fail",
+      "points": 0
+     },
+     {
+      "scenario": "TC-73",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-74",
+      "status": "partial",
+      "points": 1
+     },
+     {
+      "scenario": "TC-75",
+      "status": "fail",
+      "points": 0
+     },
+     {
+      "scenario": "TC-76",
+      "status": "partial",
+      "points": 1
+     },
+     {
+      "scenario": "TC-77",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-78",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-79",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-80",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-81",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-82",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-83",
+      "status": "pass",
+      "points": 2
+     },
+     {
+      "scenario": "TC-84",
+      "status": "partial",
+      "points": 1
+     }
+    ]
+   }
+  },
+  "tc58_separate": [
+   "pass",
+   "pass",
+   "pass"
+  ],
+  "domain": {
+   "note": "internal scenarios, not published",
+   "score_runs": [
+    80.9,
+    85.8,
+    85.8
+   ],
+   "score_mean": 84.2,
+   "mean_seconds_per_answer": 23.8
+  },
+  "vision": {
+   "note": "internal documents, not published",
+   "score": 100
+  }
+ },
+ "without_drafter": {
+  "speed": {
+   "single_stream": {
+    "short": {
+     "decode_tok_s": 14.4,
+     "tokens": 150,
+     "ttft_s": 0.61
+    },
+    "medium": {
+     "decode_tok_s": 14.2,
+     "tokens": 600,
+     "ttft_s": 0.52
+    },
+    "long": {
+     "decode_tok_s": 14.0,
+     "tokens": 114,
+     "ttft_s": 0.95
+    }
+   },
+   "first_token_long_prompt": {
+    "prompt_characters": 60098,
+    "ttft_cold_s": 5.25,
+    "ttft_cached_s": 0.72
+   },
+   "parallel": {
+    "2": {
+     "successful": 2,
+     "decode_per_stream_tok_s": 14.2,
+     "decode_sum_tok_s": 28.4,
+     "throughput_total_tok_s": 25.1
+    },
+    "4": {
+     "successful": 4,
+     "decode_per_stream_tok_s": 14.1,
+     "decode_sum_tok_s": 56.5,
+     "throughput_total_tok_s": 52.1
+    }
+   }
+  }
+ },
+ "kv_pool": {
+  "tokens_millions": 2.4,
+  "gpu_memory_utilization": 0.6
+ }
+}
