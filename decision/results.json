@@ -1,0 +1,353 @@
+{
+ "note": "Summary of the evaluator output (auswerten.py --json). Quality from run 1, speed from both runs. Shares are fractions, times in seconds.",
+ "reference": {
+  "name": "clef-flash (reference, Strix Halo)",
+  "model": "clef-flash:9b-q8_0",
+  "gesamt": {
+   "n": 534,
+   "treffer": 0.8314606741573034,
+   "treffer80": 0.8992974238875878,
+   "ece": 0.062172803002,
+   "brier_noul": 0.04734043552780175,
+   "unklar_recall": 0.32432432432432434,
+   "unklar_fehlalarm": 0.0
+  },
+  "text": {
+   "n": 496,
+   "treffer": 0.8185483870967742,
+   "treffer80": 0.8816120906801007,
+   "ece": 0.063661985586,
+   "brier_noul": 0.05099663075728558,
+   "unklar_recall": 0.21875,
+   "unklar_fehlalarm": 0.0
+  },
+  "bild": {
+   "n": 38,
+   "treffer": 1.0,
+   "treffer80": 1.0,
+   "ece": 0.065664190388,
+   "brier_noul": 0.0017786180526954943,
+   "unklar_recall": 1.0,
+   "unklar_fehlalarm": 0.0
+  },
+  "tempo_text": {
+   "warm_median": 0.5262,
+   "warm_p95": 0.7748,
+   "kalt": 17.5119,
+   "n_warm": 343
+  },
+  "tempo_bild": {
+   "warm_median": 1.05925,
+   "warm_p95": 1.4287,
+   "kalt": null,
+   "n_warm": 50
+  },
+  "stabilitaet": {
+   "stabil_gleich": 1.0,
+   "stabil_max_dp": 0.0
+  },
+  "fehlerquoten": {
+   "1": 0.0,
+   "2": 0.0
+  },
+  "ladezeit_s": null
+ },
+ "reference_ece": 0.062172803002,
+ "candidates": [
+  {
+   "name": "clef-2 (DGX Spark)",
+   "model": "clef-2:35b-a3b-q4_K_M",
+   "gesamt": {
+    "n": 534,
+    "treffer": 0.8520599250936329,
+    "treffer80": 0.9508196721311475,
+    "ece": 0.053869626946,
+    "brier_noul": 0.04796926410158122,
+    "unklar_recall": 0.4864864864864865,
+    "unklar_fehlalarm": 0.0
+   },
+   "text": {
+    "n": 496,
+    "treffer": 0.8407258064516129,
+    "treffer80": 0.9370277078085643,
+    "ece": 0.057559136389,
+    "brier_noul": 0.05181827979270979,
+    "unklar_recall": 0.40625,
+    "unklar_fehlalarm": 0.0
+   },
+   "bild": {
+    "n": 38,
+    "treffer": 1.0,
+    "treffer80": 1.0,
+    "ece": 0.018574438568,
+    "brier_noul": 4.607027517470612e-06,
+    "unklar_recall": 1.0,
+    "unklar_fehlalarm": 0.0
+   },
+   "tempo_text": {
+    "warm_median": 0.447,
+    "warm_p95": 0.4674,
+    "kalt": 16.5929,
+    "n_warm": 343
+   },
+   "tempo_bild": {
+    "warm_median": 0.67455,
+    "warm_p95": 1.7108,
+    "kalt": null,
+    "n_warm": 50
+   },
+   "stabilitaet": {
+    "stabil_gleich": 1.0,
+    "stabil_max_dp": 0.0
+   },
+   "fehlerquoten": {
+    "1": 0.0,
+    "2": 0.0
+   },
+   "ladezeit_s": null
+  },
+  {
+   "name": "nemotron-3.5-decision Ollama (Strix Halo)",
+   "model": "nemotron-3.5-decision:8b",
+   "gesamt": {
+    "n": 496,
+    "treffer": 0.7338709677419355,
+    "treffer80": 0.760705289672544,
+    "ece": 0.136759884449,
+    "brier_noul": 0.16425475313407523,
+    "unklar_recall": 0.8125,
+    "unklar_fehlalarm": 0.0
+   },
+   "text": {
+    "n": 496,
+    "treffer": 0.7338709677419355,
+    "treffer80": 0.760705289672544,
+    "ece": 0.136759884449,
+    "brier_noul": 0.16425475313407523,
+    "unklar_recall": 0.8125,
+    "unklar_fehlalarm": 0.0
+   },
+   "bild": null,
+   "tempo_text": {
+    "warm_median": 1.6575,
+    "warm_p95": 1.7405,
+    "kalt": 7.7585,
+    "n_warm": 343
+   },
+   "tempo_bild": {
+    "warm_median": null,
+    "warm_p95": null,
+    "kalt": null,
+    "n_warm": 0
+   },
+   "stabilitaet": {
+    "stabil_gleich": 1.0,
+    "stabil_max_dp": 0.0
+   },
+   "fehlerquoten": {
+    "1": 0.0,
+    "2": 0.0
+   },
+   "ladezeit_s": null
+  },
+  {
+   "name": "nemotron-3.5-decision vLLM (DGX Spark)",
+   "model": "nemotron-3.5-decision-8b",
+   "gesamt": {
+    "n": 496,
+    "treffer": 0.719758064516129,
+    "treffer80": 0.7581863979848866,
+    "ece": 0.155919847744,
+    "brier_noul": 0.14960755933980383,
+    "unklar_recall": 0.8125,
+    "unklar_fehlalarm": 0.0
+   },
+   "text": {
+    "n": 496,
+    "treffer": 0.719758064516129,
+    "treffer80": 0.7581863979848866,
+    "ece": 0.155919847744,
+    "brier_noul": 0.14960755933980383,
+    "unklar_recall": 0.8125,
+    "unklar_fehlalarm": 0.0
+   },
+   "bild": null,
+   "tempo_text": {
+    "warm_median": 0.2533,
+    "warm_p95": 0.2834,
+    "kalt": null,
+    "n_warm": 344
+   },
+   "tempo_bild": {
+    "warm_median": null,
+    "warm_p95": null,
+    "kalt": null,
+    "n_warm": 0
+   },
+   "stabilitaet": {
+    "stabil_gleich": 1.0,
+    "stabil_max_dp": 0.0
+   },
+   "fehlerquoten": {
+    "1": 0.0,
+    "2": 0.0
+   },
+   "ladezeit_s": 92.0
+  }
+ ],
+ "comparisons": [
+  {
+   "name": "clef-2 (DGX Spark)",
+   "art": "gesamt",
+   "kandidat": {
+    "n": 534,
+    "treffer": 0.8520599250936329,
+    "treffer80": 0.9508196721311475,
+    "ece": 0.053869626946,
+    "brier_noul": 0.04796926410158122,
+    "unklar_recall": 0.4864864864864865,
+    "unklar_fehlalarm": 0.0
+   },
+   "referenz": {
+    "n": 534,
+    "treffer": 0.8314606741573034,
+    "treffer80": 0.8992974238875878,
+    "ece": 0.062172803002,
+    "brier_noul": 0.04734043552780175,
+    "unklar_recall": 0.32432432432432434,
+    "unklar_fehlalarm": 0.0
+   },
+   "bild_kandidat": {
+    "n": 38,
+    "treffer": 1.0,
+    "treffer80": 1.0,
+    "ece": 0.018574438568,
+    "brier_noul": 4.607027517470612e-06,
+    "unklar_recall": 1.0,
+    "unklar_fehlalarm": 0.0
+   },
+   "bild_referenz": {
+    "n": 38,
+    "treffer": 1.0,
+    "treffer80": 1.0,
+    "ece": 0.065664190388,
+    "brier_noul": 0.0017786180526954943,
+    "unklar_recall": 1.0,
+    "unklar_fehlalarm": 0.0
+   },
+   "spanne": {
+    "treffer": [
+     -0.001851852,
+     0.044198895
+    ],
+    "treffer80": [
+     0.028985507,
+     0.076036866
+    ]
+   },
+   "nicht_gesichert": {
+    "treffer": true,
+    "treffer80": false
+   },
+   "empfohlen": true,
+   "urteil": "Ersatz empfohlen",
+   "gruende": [],
+   "hinweise": [],
+   "verdict_en": "replacement recommended"
+  },
+  {
+   "name": "nemotron-3.5-decision Ollama (Strix Halo)",
+   "art": "text",
+   "kandidat": {
+    "n": 496,
+    "treffer": 0.7338709677419355,
+    "treffer80": 0.760705289672544,
+    "ece": 0.136759884449,
+    "brier_noul": 0.16425475313407523,
+    "unklar_recall": 0.8125,
+    "unklar_fehlalarm": 0.0
+   },
+   "referenz": {
+    "n": 496,
+    "treffer": 0.8185483870967742,
+    "treffer80": 0.8816120906801007,
+    "ece": 0.063661985586,
+    "brier_noul": 0.05099663075728558,
+    "unklar_recall": 0.21875,
+    "unklar_fehlalarm": 0.0
+   },
+   "bild_kandidat": null,
+   "bild_referenz": null,
+   "spanne": {
+    "treffer": [
+     -0.122287968,
+     -0.046370968
+    ],
+    "treffer80": [
+     -0.156171285,
+     -0.085
+    ]
+   },
+   "nicht_gesichert": {
+    "treffer": false,
+    "treffer80": false
+   },
+   "empfohlen": false,
+   "urteil": "kein Wechsel",
+   "gruende": [
+    "Treffer bei 80 % Abdeckung nicht mindestens 5 Prozentpunkte über der Referenz",
+    "Treffer gesamt unter der Referenz",
+    "ECE höher als bei der Referenz"
+   ],
+   "hinweise": [],
+   "verdict_en": "no switch"
+  },
+  {
+   "name": "nemotron-3.5-decision vLLM (DGX Spark)",
+   "art": "text",
+   "kandidat": {
+    "n": 496,
+    "treffer": 0.719758064516129,
+    "treffer80": 0.7581863979848866,
+    "ece": 0.155919847744,
+    "brier_noul": 0.14960755933980383,
+    "unklar_recall": 0.8125,
+    "unklar_fehlalarm": 0.0
+   },
+   "referenz": {
+    "n": 496,
+    "treffer": 0.8185483870967742,
+    "treffer80": 0.8816120906801007,
+    "ece": 0.063661985586,
+    "brier_noul": 0.05099663075728558,
+    "unklar_recall": 0.21875,
+    "unklar_fehlalarm": 0.0
+   },
+   "bild_kandidat": null,
+   "bild_referenz": null,
+   "spanne": {
+    "treffer": [
+     -0.137014315,
+     -0.06300813
+    ],
+    "treffer80": [
+     -0.15920398,
+     -0.090225564
+    ]
+   },
+   "nicht_gesichert": {
+    "treffer": false,
+    "treffer80": false
+   },
+   "empfohlen": false,
+   "urteil": "kein Wechsel",
+   "gruende": [
+    "Treffer bei 80 % Abdeckung nicht mindestens 5 Prozentpunkte über der Referenz",
+    "Treffer gesamt unter der Referenz",
+    "ECE höher als bei der Referenz"
+   ],
+   "hinweise": [],
+   "verdict_en": "no switch"
+  }
+ ]
+}

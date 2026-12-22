@@ -1,0 +1,3 @@
+{"id": "e001", "art": "text", "unklar": false, "state": "Hello, please end my contract at the end of next month. Kind regards, Sam Example", "labels": {"thema": "kuendigung", "dringend": false, "ton": 1}}
+{"id": "e002", "art": "text", "unklar": false, "state": "Hi! Could you send me a copy of my contract confirmation when you have a moment? No rush. Thanks a lot!", "labels": {"thema": "dokumente", "dringend": false, "ton": 0}}
+{"id": "e003", "art": "text", "unklar": true, "state": "Two large pizzas, one without onions, delivered to the side entrance please.", "labels": {"thema": "unklar", "dringend": null, "ton": 1}}
